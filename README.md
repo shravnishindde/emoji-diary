@@ -110,12 +110,6 @@ MongoDB Atlas
 
 ---
 
-## 📸 Screenshots
-
-Add your project screenshots here.
-
----
-
 ## 👩‍💻 Author
 
 Shravani Shinde
