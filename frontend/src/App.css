@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* =============================================
+   LOGIN SCREEN — Pastel Diary Design
+   ============================================= */
+
+.login-bg {
+  width: 100vw;
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(150deg, #FFF0FA 0%, #F0EAFF 35%, #E8F6FF 65%, #FFF5EA 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Pastel blobs */
+.blob {
+  position: fixed;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  filter: blur(55px);
+  opacity: 0.38;
+  z-index: 0;
+  pointer-events: none;
+}
+.blob-tl { width: 340px; height: 280px; background: #FFCBA4; top: -100px;   left: -80px; }
+.blob-tr { width: 300px; height: 260px; background: #C8B8F8; top: -80px;    right: -80px; }
+.blob-bl { width: 300px; height: 240px; background: #A8F0D8; bottom: -90px; left: -70px; }
+.blob-br { width: 340px; height: 280px; background: #FFB8D8; bottom: -100px;right: -80px; }
+
+/* Diary ruled lines */
+.diary-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 39px,
+    rgba(180, 155, 220, 0.1) 39px,
+    rgba(180, 155, 220, 0.1) 40px
+  );
+  pointer-events: none;
+}
+
+/* Corner emoji decorations */
+.corner-deco {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.corner-deco span {
+  font-size: 1.65rem;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+  opacity: 0.72;
+  animation: softPulse 5s ease-in-out infinite;
+}
+.corner-deco span:nth-child(2) { animation-delay: -1.6s; }
+.corner-deco span:nth-child(3) { animation-delay: -3.2s; }
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.72; }
+  50%       { transform: scale(1.08); opacity: 0.9; }
+}
+
+.deco-tl { top: 22px;    left: 18px;   align-items: flex-start; }
+.deco-tr { top: 22px;    right: 18px;  align-items: flex-end; }
+.deco-bl { bottom: 22px; left: 18px;   align-items: flex-start; }
+.deco-br { bottom: 22px; right: 18px;  align-items: flex-end; }
+
+/* Page column */
+.login-page {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Branding */
+.brand { text-align: center; margin-bottom: 18px; }
+.brand-icon  { font-size: 3.4rem; display: block; filter: drop-shadow(0 4px 12px rgba(160, 120, 220, 0.25)); }
+.brand-title { font-family: 'Fredoka One', cursive; font-size: 2.1rem; color: #7C5CBF; line-height: 1.1; margin-top: 4px; }
+.brand-sub   { font-size: 0.88rem; color: #B094D0; font-weight: 600; margin-top: 3px; }
+
+/* Emoji strips */
+.emoji-strip {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 50px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 16px rgba(180, 150, 220, 0.1);
+  width: 100%;
+  margin-bottom: 16px;
+}
+.emoji-strip span { font-size: 1.5rem; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.07)); }
+.emoji-strip-bottom { margin-top: 16px; margin-bottom: 0; }
+
+/* Glass form card */
+.form-space {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  border-radius: 24px;
+  padding: 36px 32px 32px;
+  box-shadow:
+    0 8px 40px rgba(180, 140, 220, 0.15),
+    0 2px 8px rgba(255, 200, 160, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Auth inner layout */
+.auth-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.auth-heading {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  color: #7C5CBF;
+  margin: 0 0 18px 0;
+  text-align: center;
+}
+
+.auth-inner input {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1.5px solid rgba(180, 140, 220, 0.3);
+  outline: none;
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  background: rgba(255, 255, 255, 0.8);
+  color: #4a3f6b;
+  box-shadow: inset 0 2px 6px rgba(180, 140, 220, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-inner input:focus {
+  border-color: #B094D0;
+  box-shadow: 0 0 0 3px rgba(176, 148, 208, 0.18);
+}
+
+.auth-inner input::placeholder {
+  color: #C0A8E0;
+}
+
+.error {
+  color: #e05b7a;
+  font-size: 13px;
+  margin: 6px 0 0 2px;
+  font-weight: 600;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.auth-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 50px;
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Register button — outlined style */
+.auth-buttons button:first-child {
+  background: rgba(255, 255, 255, 0.8);
+  color: #7C5CBF;
+  border: 2px solid #C8B8F8;
+}
+.auth-buttons button:first-child:hover {
+  background: #f3eeff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(180, 140, 220, 0.2);
+}
+
+/* Login button — filled style */
+.auth-buttons button:last-child {
+  background: linear-gradient(135deg, #C8B8F8, #FFB8D8);
+  color: white;
+  border: none;
+}
+.auth-buttons button:last-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(180, 140, 220, 0.35);
+}
+
+/* =============================================
+   MAIN DIARY SCREEN — Standard
+   ============================================= */
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+}
+
+@keyframes gradientMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+}
+
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+}
+
+/* Glass card */
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 420px;
+  margin: 30px auto;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+.card:hover { transform: translateY(-8px); }
+
+/* Emoji list */
+.emoji-list span {
+  font-size: 32px;
+  margin: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  animation: floatEmoji 3s ease-in-out infinite;
+}
+.emoji-list span:hover {
+  transform: scale(1.4) rotate(10deg);
+  filter: drop-shadow(0px 0px 10px white);
+}
+.selected { border-bottom: 3px solid #fff; }
+
+@keyframes floatEmoji {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Textarea */
+textarea {
+  width: 100%;
+  height: 90px;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  resize: none;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Save button */
+.card button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #ff6ec4, #7873f5);
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.card button:hover { transform: scale(1.05); }
+
+/* Entries grid */
+.entries {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 20px;
+  padding: 0 30px;
+}
+
+/* Entry card */
+.entry {
+  background: rgba(255, 255, 255, 0.9);
+  color: black;
+  padding: 20px;
+  border-radius: 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 0.6s ease forwards;
+}
+.entry:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+.entry h2  { font-size: 2rem; margin: 0; }
+.entry small { color: gray; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Logout */
+.logout-btn {
+  background: crimson;
+  margin-bottom: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.logout-btn:hover { transform: scale(1.05); }
+
+/* Responsive */
+@media (max-width: 500px) {
+  .card { width: 90%; }
+}
