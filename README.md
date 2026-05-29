@@ -2,6 +2,9 @@
 
 A full-stack MERN application where users can record their daily moods using emojis and short diary notes.
 
+## 🚀 Live project
+[View Live Project](https://emoji-diary-three.vercel.app/)
+
 ## 🚀 Features
 
 - User Authentication (Login & Register)
